@@ -1,0 +1,129 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><title>Studio Yuch</title><style>
+[hidden]{display:none!important}*{box-sizing:border-box}html,body{margin:0;height:100%;background:#132b30;color:#fff;font:16px system-ui,sans-serif;overflow:hidden}button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;border:1px solid #75949b;background:#234b50;border-radius:14px;padding:12px 18px;min-height:44px}button[aria-pressed=true]{background:#e8c46d;color:#172b30}#app{height:100dvh;position:relative}canvas{position:absolute;width:100%;height:100%;touch-action:none}section{position:absolute;inset:0;display:grid;place-items:center;padding:calc(16px + env(safe-area-inset-top)) 16px calc(60px + env(safe-area-inset-bottom));background:#132b30e8;overflow:auto}section[hidden],#hud[hidden]{display:none}.panel{text-align:center;width:min(100%,480px)}h1{font-size:clamp(36px,10vw,70px);margin:8px 0;color:#f3d38b}h2{font-size:30px}.choices{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:12px 0}.choices img{display:block;width:64px;height:64px;object-fit:cover;border-radius:10px;margin:auto}#start,#again{background:#e8c46d;color:#132b30;font-weight:800}.studio{letter-spacing:3px;font-size:12px;margin:18px}.studio strong{display:block;font-size:24px}#hud{position:absolute;top:calc(10px + env(safe-area-inset-top));left:10px;right:10px;display:flex;justify-content:space-between;pointer-events:none;font-weight:800}#hud span{background:#132b30dc;border-radius:12px;padding:10px}#music,#exit{position:absolute;bottom:calc(12px + env(safe-area-inset-bottom));z-index:5}#music{right:12px}#exit{left:12px}#exit[hidden]{display:none}#result-score{font-size:76px;color:#f3d38b;font-weight:900}#version{font-size:11px;color:#a9c3c8}#yuch-offline-status{position:absolute;top:env(safe-area-inset-top);left:50%;transform:translateX(-50%);font-size:10px;z-index:8;color:#b4e7b1;pointer-events:none;white-space:nowrap}
+
+html,body{background:#bbdc89;color:#33492d}section{background:linear-gradient(165deg,#fff7d9f5,#d6edb8fa 58%,#a9d77d);padding-bottom:calc(70px + env(safe-area-inset-bottom))}.panel{max-width:440px}.eyebrow{font-size:10px;letter-spacing:3px;font-weight:800;color:#64833c}h1{font-size:clamp(46px,14vw,80px);color:#b95a2b;letter-spacing:-2px;text-shadow:0 3px #fff5ce,0 5px #7c4c3430;line-height:1.05;margin:5px 0}#cover{position:static;width:min(100%,330px);height:auto;display:block;margin:0 auto;pointer-events:none}.choices{gap:6px;flex-wrap:nowrap;margin:8px 0 14px}.choices button{padding:10px 10px;flex:1;font-size:14px;background:#f7f4dc;color:#50613a;border:2px solid #b3c68a;box-shadow:0 3px #8ca26d40}.choices button[aria-pressed=true]{background:#fbd477;border-color:#bd813f;color:#6b442c}#start,#again{color:#fff9e5;background:linear-gradient(#d78b41,#b65e29);border:2px solid #995329;box-shadow:0 4px #754a30;font-size:20px;min-width:155px}#back,#exit,#music{background:#f6eed4;color:#415c34;border:2px solid #8da76a;box-shadow:0 3px #789c5b66}#music,#exit{bottom:calc(22px + env(safe-area-inset-bottom));font-size:15px}#music{font-size:21px;padding:8px 13px}.studio{margin:15px 0 0;color:#597840;font-size:10px;letter-spacing:2px}.studio strong{font-size:19px}.records{margin:16px auto 0;width:min(100%,265px);font-size:13px;background:#ffffff60;border:1px solid #9cba76;border-radius:15px;padding:8px 14px;color:#486039}.records strong{display:block;letter-spacing:1px;font-size:10px;margin:1px 0 6px}.record-row{display:flex;justify-content:space-between;padding:2px 0;border-top:1px solid #8fac7333;font-variant-numeric:tabular-nums}.record-row:first-of-type{border:0}#hud{top:calc(18px + env(safe-area-inset-top));left:16px;right:16px;color:#4e5933;gap:10px}#hud span{background:#fff3ce;border:2px solid #8ca864;box-shadow:0 3px #73984e55;font-size:18px;padding:12px 16px}#result-score{color:#b9632d;font-size:80px;line-height:1}#result-player{margin:5px}#result h2{color:#7f4e2e;margin-bottom:12px}.points-label{letter-spacing:3px;font-weight:800;margin:4px 0 12px}#result-records{margin-bottom:18px}#game{cursor:crosshair}@media(max-height:680px){#cover{width:230px}.studio{margin-top:10px}.records{margin-top:10px;padding:5px 12px}.record-row{padding:1px 0}h1{font-size:48px}}
+</style>
+
+
+
+<meta name="yuch-version" content="1.0.1">
+<meta name="theme-color" content="#132b30"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Чудики">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="./favicon-16.png"><link rel="shortcut icon" href="./favicon.ico"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+</head><body><main id="app"><canvas id="game"></canvas><section id="menu"><div class="panel"><div class="eyebrow">АРКАДА НА РЕАКЦИЮ</div><h1 id="title"></h1><canvas id="cover" width="640" height="320" aria-hidden="true"></canvas><div id="players" class="choices"></div><div id="levels" class="choices"></div><button id="start">ИГРАТЬ</button><div id="menu-records" class="records"></div><div class="studio">ПРОИЗВОДСТВО<strong>СТУДИИ ЮЧ</strong></div></div></section><div id="hud" hidden><span id="timer"></span><span id="score"></span></div><section id="result" hidden><div class="panel"><h2>ИГРА ОКОНЧЕНА</h2><p id="result-player"></p><div id="result-score">0</div><p class="points-label">ОЧКОВ</p><div id="result-records" class="records"></div><button id="again">ЕЩЁ РАЗ</button> <button id="back">В МЕНЮ</button></div></section><button id="exit" hidden>В МЕНЮ</button><button id="music" aria-pressed="true" aria-label="Звук">🔊</button><audio id="bgm" loop preload="auto" playsinline></audio></main>
+<script id="yuch-config" type="application/json">{"title": "ЧУДИКИ", "duration": 60, "players": [{"name": "Игрок"}], "levels": [{"name": "Новичок", "count": 1, "life": 2.0, "gap": 0.45}, {"name": "Ловкач", "count": 2, "life": 1.35, "gap": 0.32}, {"name": "Мастер", "count": 3, "life": 0.92, "gap": 0.2}], "music": ""}</script>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id), config=JSON.parse($('yuch-config').textContent), canvas=$('game'), ctx=canvas.getContext('2d'), bgm=$('bgm');
+let state='menu',chosen=0,level=Math.min(1,config.levels.length-1),score=0,started=0,last=0,W=0,H=0,elapsed=0,musicOn=true,audioContext=null,mechanic=null,frameId=0;
+$('title').textContent=config.title;document.title=config.title+' — студия ЮЧ';if(config.music)bgm.src=config.music;bgm.volume=.5;$('music').hidden=false;
+function resize(){const r=canvas.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;canvas.width=Math.round(W*d);canvas.height=Math.round(H*d);ctx.setTransform(d,0,0,d,0,0);}addEventListener('resize',resize);resize();
+function choices(id,items,selected,choose){const root=$(id);root.replaceChildren();items.forEach((item,i)=>{const b=document.createElement('button');b.dataset.index=i;b.setAttribute('aria-pressed',String(i===selected));if(item.portrait){const img=new Image();img.src=item.portrait;img.alt='';b.append(img);}b.append(document.createTextNode(item.name));b.onclick=()=>{choose(i);root.querySelectorAll('button').forEach((x,j)=>x.setAttribute('aria-pressed',String(i===j)));};root.append(b);});root.hidden=items.length<2;}
+function records(){try{return JSON.parse(localStorage.getItem('yuch-chudiki-records-v1')||'[[],[],[]]');}catch(e){return [[],[],[]];}}
+function showRecords(id){const box=$(id),arr=records()[level]||[];box.innerHTML='<strong>ТОП-5 · '+config.levels[level].name.toUpperCase()+'</strong>'+Array.from({length:5},(_,i)=>'<div class="record-row"><span>'+ (i+1)+'.</span><b>'+ (arr[i]??'—')+'</b></div>').join('');}
+function saveRecord(){let all=records();all[level]=[...(all[level]||[]),score].sort((a,b)=>b-a).slice(0,5);try{localStorage.setItem('yuch-chudiki-records-v1',JSON.stringify(all));}catch(e){}}
+choices('players',config.players,chosen,i=>chosen=i);choices('levels',config.levels,level,i=>{level=i;showRecords('menu-records');});showRecords('menu-records');
+function music(){if(!musicOn)return;try{const A=window.AudioContext||window.webkitAudioContext;if(A){audioContext ||= new A();if(audioContext.state==='suspended')audioContext.resume().catch(()=>{});}}catch(e){}}
+$('music').onclick=()=>{musicOn=!musicOn;$('music').setAttribute('aria-pressed',String(musicOn));$('music').textContent=musicOn?'🔊':'🔇';if(musicOn)music();};
+function sfx(freq=660){if(!musicOn)return;try{music();if(!audioContext)return;const t=audioContext.currentTime,o=audioContext.createOscillator(),g=audioContext.createGain();o.type='sine';o.frequency.setValueAtTime(freq===660?820:freq,t);o.frequency.exponentialRampToValueAtTime(freq===660?115:freq*.65,t+.16);g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.22,t+.014);g.gain.exponentialRampToValueAtTime(.001,t+.22);o.connect(g);g.connect(audioContext.destination);o.start(t);o.stop(t+.23);if(freq===660){const o2=audioContext.createOscillator(),g2=audioContext.createGain();o2.type='triangle';o2.frequency.setValueAtTime(360,t);o2.frequency.exponentialRampToValueAtTime(70,t+.09);g2.gain.setValueAtTime(.12,t);g2.gain.exponentialRampToValueAtTime(.001,t+.10);o2.connect(g2);g2.connect(audioContext.destination);o2.start(t);o2.stop(t+.11);}}catch(e){}}
+function setState(next){state=next;$('menu').hidden=next!=='menu';$('result').hidden=next!=='result';$('hud').hidden=next!=='play';$('exit').hidden=next!=='play';document.documentElement.dataset.yuchGameState=next;if(next==='menu')showRecords('menu-records');}
+function addScore(n){score+=n;$('score').textContent='ОЧКИ '+score;}
+function start(){score=0;elapsed=0;started=performance.now();last=started;mechanic=createMechanic({width:()=>W,height:()=>H,level:config.levels[level],player:config.players[chosen],addScore,sfx});$('score').textContent='ОЧКИ 0';$('timer').textContent=config.duration+' СЕК';setState('play');music();sfx(400);}
+function end(){if(state!=='play')return;setState('result');$('result-player').textContent=config.levels[level].name;saveRecord();showRecords('result-records');$('result-score').textContent=score;sfx(880);}
+$('start').onclick=start;$('again').onclick=start;$('back').onclick=$('exit').onclick=()=>setState('menu');
+canvas.addEventListener('pointerdown',e=>{if(state!=='play'||performance.now()-started>=config.duration*1000)return;const r=canvas.getBoundingClientRect();mechanic.input(e.clientX-r.left,e.clientY-r.top);});
+function frame(now){const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;paintGround(ctx,W,H);if(state==='play'){elapsed=(now-started)/1000;mechanic.update(dt,elapsed);mechanic.draw(ctx);$('timer').textContent=Math.max(0,Math.ceil(config.duration-elapsed))+' СЕК';if(elapsed>=config.duration)end();}frameId=requestAnimationFrame(frame);}frameId=requestAnimationFrame(frame);
+function ellipse(c,x,y,rx,ry,fill,stroke,lw=2){c.beginPath();c.ellipse(x,y,rx,ry,0,0,Math.PI*2);if(fill){c.fillStyle=fill;c.fill();}if(stroke){c.strokeStyle=stroke;c.lineWidth=lw;c.stroke();}}
+function round(c,x,y,w,h,r,fill,stroke,lw=2){c.beginPath();c.roundRect(x,y,w,h,r);if(fill){c.fillStyle=fill;c.fill();}if(stroke){c.strokeStyle=stroke;c.lineWidth=lw;c.stroke();}}
+function path(c,points,fill,stroke,lw=2){c.beginPath();c.moveTo(...points[0]);for(const p of points.slice(1))c.lineTo(...p);c.closePath();if(fill){c.fillStyle=fill;c.fill();}if(stroke){c.strokeStyle=stroke;c.lineWidth=lw;c.stroke();}}
+function star(c,x,y,r,color){c.beginPath();for(let j=0;j<10;j++){let a=j*Math.PI/5-Math.PI/2,rr=j%2?r*.45:r;c.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr);}c.closePath();c.fillStyle=color;c.fill();}
+const skins=[['#f2aa47','#d87b34','#6d392c'],['#89cf72','#4fa85d','#325e38'],['#bd91e3','#8f64bf','#5b4081'],['#65c5e2','#3796be','#245a77'],['#ef83a1','#d24d78','#813850'],['#f2d65c','#d5a839','#786021']];
+function drawFace(c,x,y,size,k,bonk=false,t=0){c.save();c.translate(x,y);c.scale(size/100,size/100);const [a,b,o]=skins[k%6];c.lineJoin='round';c.lineCap='round';
+ // Ears, antlers and tufts are deliberately different for each creature.
+ if(k===0||k===3){ellipse(c,-40,-6,16,20,b,o,2.5);ellipse(c,40,-6,16,20,b,o,2.5);ellipse(c,-42,-5,8,12,'#f6bd9b');ellipse(c,42,-5,8,12,'#f6bd9b');}
+ else if(k===1||k===4){path(c,[[-38,-20],[-51,-55],[-18,-32]],b,o,2.5);path(c,[[38,-20],[51,-55],[18,-32]],b,o,2.5);path(c,[[-38,-28],[-45,-46],[-26,-32]],'#ffc0bd');path(c,[[38,-28],[45,-46],[26,-32]],'#ffc0bd');}
+ else {path(c,[[-34,-26],[-32,-56],[-12,-36]],'#ffe4ab',o,2.5);path(c,[[34,-26],[32,-56],[12,-36]],'#ffe4ab',o,2.5);}
+ let g=c.createLinearGradient(0,-45,0,48);g.addColorStop(0,a);g.addColorStop(1,b);ellipse(c,0,0,44,44,g,o,2.8);ellipse(c,-13,-22,20,10,'#ffffff28');
+ if(k===0||k===5){path(c,[[-12,-37],[-16,-55],[-2,-45],[8,-58],[11,-39],[24,-47],[19,-35]],a,o,2.3);}
+ if(k===3){for(let j=0;j<3;j++){ellipse(c,-13+j*13,-36,4,6,'#eaf6a1',o,1.4);}}
+ if(k===2){ellipse(c,0,-37,5,6,'#f5dc78',o,1.8);}
+ const ey=k===5?-9:-12;let offset=k===4?2.5:0;if(bonk){c.strokeStyle=o;c.lineWidth=4;for(const u of [-18,18]){c.beginPath();c.moveTo(u-10,-18);c.lineTo(u+6,-10);c.lineTo(u-10,-3);c.stroke();}ellipse(c,0,17,10,8,'#633647',o,2);c.restore();return;}ellipse(c,-17,ey,16,19,'#fffdf0',o,2);ellipse(c,17,ey+offset,k===2?13:17,k===2?15:19,'#fffdf0',o,2);const dx=Math.sin(t*3+k)*3;ellipse(c,-15+dx,ey+2,7,10,'#26333e');ellipse(c,19+dx,ey+offset+2,7,10,'#26333e');ellipse(c,-17+dx,ey-2,2.5,3,'#fff');ellipse(c,17+dx,ey+offset-2,2.5,3,'#fff');
+ c.strokeStyle=o;c.lineWidth=2.5;c.beginPath();c.moveTo(-29,-31);c.quadraticCurveTo(-20,-36,-11,-30);c.moveTo(9,-31);c.quadraticCurveTo(18,-37,28,-30);c.stroke();ellipse(c,0,8,10,7,k===3?'#f5b057':'#e68b76',o,1.8);ellipse(c,-2,6,3,2,'#fff8');
+ ellipse(c,-29,12,8,5,'#ffb59b88');ellipse(c,29,12,8,5,'#ffb59b88');
+ c.beginPath();c.moveTo(-22,18);c.quadraticCurveTo(0,29,22,17);c.quadraticCurveTo(18,39,0,40);c.quadraticCurveTo(-17,39,-22,18);c.fillStyle='#633647';c.fill();c.strokeStyle=o;c.lineWidth=2;c.stroke();if(k%2===0){round(c,-12,22,10,11,2,'#fff9e8',o,1.2);round(c,1,23,10,10,2,'#fff9e8',o,1.2);}else{ellipse(c,1,34,10,4,'#f38fa0');path(c,[[-14,21],[-5,24],[-10,33]],'#fff9e8');path(c,[[12,21],[5,25],[10,32]],'#fff9e8');}c.restore();}
+function drawHole(c,x,y,s){ellipse(c,x,y+4,s*.43,s*.19,'#9b623c','#735139',2);ellipse(c,x,y,s*.39,s*.15,'#533727','#bd8651',3);ellipse(c,x,y+1,s*.31,s*.105,'#30272a');}
+function drawLip(c,x,y,s){c.beginPath();c.ellipse(x,y,s*.40,s*.155,0,0,Math.PI);c.ellipse(x,y+3,s*.44,s*.20,0,Math.PI,0,true);c.closePath();c.fillStyle='#b37c49';c.fill();c.beginPath();c.ellipse(x,y+3,s*.43,s*.19,0,0,Math.PI);c.strokeStyle='#825a3c';c.lineWidth=2;c.stroke();}
+function drawHammer(c,x,y,angle,scale){c.save();c.translate(x,y);c.rotate(angle);c.scale(scale,scale);round(c,9,7,15,70,7,'#ac7043','#633c2b',2.5);round(c,13,17,4,48,2,'#e7ae69');round(c,-32,-20,80,37,12,'#edb65c','#68422d',3);round(c,-32,-20,18,37,8,'#a45f38','#68422d',2);round(c,32,-20,16,37,8,'#a45f38','#68422d',2);round(c,-12,-14,38,6,3,'#ffe2a0');ellipse(c,15,71,13,10,'#f0b482','#8c5a3f',2);c.restore();}
+function paintGround(c,w,h){let g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#e0f1ac');g.addColorStop(.56,'#a9d774');g.addColorStop(1,'#78b75d');c.fillStyle=g;c.fillRect(0,0,w,h);for(let i=0;i<37;i++){let x=((i*113+29)%101)/101*w,y=((i*67+13)%103)/103*h;c.strokeStyle='#699e4c66';c.lineWidth=1.5;c.beginPath();c.moveTo(x-4,y-5);c.lineTo(x,y);c.lineTo(x+4,y-8);c.stroke();}}
+function createMechanic(api){
+ let time=0,holes=Array.from({length:9},()=>null),next=0,fx=[],lastHit=null,serial=0;
+ function layout(){const w=api.width(),h=api.height(),s=Math.min((w-24)/3,(h-190)/3,170),x=w/2-1.5*s,y=Math.max(96,(h-3*s)/2-5);return {s,x,y};}
+ function pos(i){let {s,x,y}=layout();return {x:x+(i%3+.5)*s,y:y+(Math.floor(i/3)+.69)*s,s};}
+ function rise(m){return Math.max(0,Math.min(1,(time-m.born)/.13,(m.end-time)/.17));}
+ function fillSlots(){let free=holes.map((m,i)=>m?null:i).filter(i=>i!==null),count=holes.filter(Boolean).length;while(count<api.level.count&&free.length){const k=Math.floor(Math.random()*free.length),i=free.splice(k,1)[0];holes[i]={born:time,end:time+api.level.life,kind:Math.floor(Math.random()*6),id:++serial};count++;}next=time+api.level.gap;}
+ function expose(){canvas.dataset.targets=JSON.stringify(holes.flatMap((m,i)=>m&&rise(m)>.55?[{i,id:m.id,x:pos(i).x,y:pos(i).y-pos(i).s*.30*rise(m),life:api.level.life}]:[]));canvas.dataset.level=String(api.level.count);}
+ function update(dt,elapsed){time=elapsed;holes.forEach((m,i)=>{if(m&&time>=m.end)holes[i]=null;});if(time>=next&&holes.filter(Boolean).length<api.level.count)fillSlots();fx=fx.filter(f=>time-f.t<.42);expose();}
+ function draw(c){paintGround(c,api.width(),api.height());const {s,x,y}=layout();c.save();c.translate(x,y);round(c,0,-12,s*3,s*3+15,24,'#c4e28b','#829c49',3);c.restore();
+ for(let i=0;i<9;i++){const p=pos(i),m=holes[i];drawHole(c,p.x,p.y,p.s);if(m){const r=rise(m);if(r>0){c.save();c.beginPath();c.rect(p.x-p.s*.46,p.y-p.s*.86,p.s*.92,p.s*.89);c.clip();drawFace(c,p.x,p.y+p.s*.38-p.s*.67*r,p.s*.77,m.kind,false,time);c.restore();}}const struck=fx.find(f=>f.i===i&&time-f.t<.17);if(struck&&!m){const r=1-(time-struck.t)/.17;c.save();c.beginPath();c.rect(p.x-p.s*.46,p.y-p.s*.86,p.s*.92,p.s*.89);c.clip();drawFace(c,p.x,p.y+p.s*.38-p.s*.67*r,p.s*.77,struck.kind,true,time);c.restore();}drawLip(c,p.x,p.y,p.s);}
+ for(const f of fx){let a=(time-f.t)/.42,p=pos(f.i);c.save();c.globalAlpha=1-a;c.translate(p.x,p.y-p.s*.32-a*24);if(f.hit){for(let j=0;j<8;j++){const angle=j*Math.PI/4,rr=p.s*(.28+a*.38);star(c,Math.cos(angle)*rr,Math.sin(angle)*rr,5+4*(1-a),j%2?'#fff2a4':'#f6a839');}c.font=`900 ${Math.round(p.s*.29)}px system-ui`;c.textAlign='center';c.lineWidth=4;c.strokeStyle='#fff8ce';c.strokeText('+1',0,-4);c.fillStyle='#a73e24';c.fillText('+1',0,-4);}c.restore();}
+ let strike=lastHit&&time-lastHit.t<.24;const hp=strike?lastHit:{x:Math.min(api.width()-49,api.width()*.78),y:Math.min(api.height()-75,y+s*3+51)};drawHammer(c,hp.x,hp.y,strike?-.65+.65*Math.sin((time-lastHit.t)/.24*Math.PI):-.32,Math.min(1.04,s/110));
+ }
+ function input(x,y){let hit=-1;for(let i=0;i<9;i++){const p=pos(i),m=holes[i];if(!m||rise(m)<.28)continue;const cy=p.y+p.s*.38-p.s*.67*rise(m);if(Math.abs(x-p.x)<p.s*.34&&y>=cy-p.s*.36&&y<=p.y+p.s*.04){hit=i;break;}}lastHit={x,y,t:time};if(hit>=0){const kind=holes[hit].kind;holes[hit]=null;fx.push({i:hit,t:time,hit:true,kind});api.addScore(1);api.sfx(660);next=time+api.level.gap;expose();}}
+ return {update,draw,input};}
+
+const cover=$('cover'),cc=cover.getContext('2d');paintGround(cc,0,0);for(let i=0;i<3;i++){const x=125+i*190,y=225;drawHole(cc,x,y,185);drawFace(cc,x,y-58,150,[2,0,1][i],false,0);drawLip(cc,x,y,185);}drawHammer(cc,476,60,-.48,1.6);
+})();
+</script>
+<script id="yuch-pwa-loader">
+(()=>{
+ const VERSION="1.0.1", REQUIRED=["./index.html"];
+ const set=(state,text)=>{document.documentElement.dataset.yuchOffline=state;document.documentElement.dataset.yuchOfflineDetail=text;};
+ const workerVersion=controller=>new Promise(resolve=>{if(!controller)return resolve(null);const ch=new MessageChannel();const timeout=setTimeout(()=>{ch.port1.close();resolve(null);},1000);ch.port1.onmessage=e=>{clearTimeout(timeout);ch.port1.close();resolve(e.data);};try{controller.postMessage('YUCH_VERSION',[ch.port2]);}catch(e){clearTimeout(timeout);resolve(null);}});
+ async function verify(reg){
+  try{
+   const expected='yuch:'+reg.scope+':'+VERSION;
+   const actual=await workerVersion(navigator.serviceWorker.controller);
+   if(!actual||actual.version!==VERSION||actual.cache!==expected||actual.protocol!==4)return false;
+   const keys=await caches.keys();if(!keys.includes(expected))return false;
+   const cache=await caches.open(expected);const doc=await cache.match(new URL('index.html',reg.scope).href);
+   if(!doc||!doc.ok||!(await doc.text()).includes('name="yuch-version" content="'+VERSION+'"'))return false;
+   const root=await cache.match(new URL('./',reg.scope).href);if(!root||!root.ok)return false;
+   for(const resource of REQUIRED){const entry=await cache.match(new URL(resource,reg.scope).href);if(!entry||!entry.ok)return false;}
+   set('ready','✓ Офлайн готово');return true;
+  }catch(error){console.warn('Offline verification:',error);return false;}
+ }
+ async function init(){
+  if(!('serviceWorker' in navigator)||!('caches' in window)){set('unsupported','Офлайн: откройте HTTPS в Safari');return;}
+  set('pending','Подготовка офлайн…');
+  try{
+   const register=()=>navigator.serviceWorker.register('./service-worker.js',{scope:'./',updateViaCache:'none'});
+   const existing=await navigator.serviceWorker.getRegistration('./');
+   const reg=existing||await register();
+   const check=async()=>{if(!await verify(reg))set('pending','Подготовка офлайн…');};
+   navigator.serviceWorker.addEventListener('controllerchange',async()=>{const actual=await workerVersion(navigator.serviceWorker.controller);if(actual&&actual.version!==VERSION){location.reload();return;}await check();});
+   reg.addEventListener('updatefound',()=>{const worker=reg.installing;if(worker)worker.addEventListener('statechange',check);});
+   // Explicitly re-register with cache bypass even for legacy registrations.
+   // Do not await network operations on the game startup path.
+   let updating=false;
+   async function refresh(){
+    if(updating||navigator.onLine===false)return;
+    updating=true;
+    try{
+     const fresh=await register();
+     await fresh.update();
+    }catch(error){console.warn('PWA update:',error);}
+    finally{updating=false;}
+   }
+   window.addEventListener('pageshow',refresh);
+   window.addEventListener('online',refresh);
+   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refresh();});
+   refresh();
+   // Check actual build/controller/cache, not merely serviceWorker.ready.
+   for(let i=0;i<20;i++){if(await verify(reg))return;await new Promise(r=>setTimeout(r,400));}
+   set('unverified','Офлайн не готов: откройте игру онлайн');
+  }catch(error){set('unverified','Офлайн: '+(error.name||'registration error'));console.warn('PWA registration:',error);}
+ }
+ init();
+})();
+</script>
+</body></html>
